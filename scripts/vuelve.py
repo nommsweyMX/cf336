@@ -323,7 +323,7 @@ def draw_birds(cv, t, cam):
             cv.drawPath(path, paint(C(0.14, 0.12, 0.16, 0.8), 1.6 * sc))
 
 # ---------------------------------------------------------------- lyrics panel
-LINES = [(t, sec, (l if l else "♪")) for (t, sec, l) in VUELVE]
+LINES = [(t, sec, (l if l else "· · ·")) for (t, sec, l) in VUELVE]
 FIRST = LINES[0][0]
 LYR_X = LW + 90
 LYR_W = 960 - 170
@@ -383,13 +383,13 @@ def draw_lyrics(cv, t):
         if a <= 0.01: continue
         cv.save()
         cv.translate(LYR_X, yc); cv.scale(sc, sc)
-        italic = wl == ["♪"]
+        italic = wl == ["· · ·"]
         for j, ln in enumerate(wl):
             yy = (j + 0.82) * FSIZE * 1.22
             if k == i and p > 0.05:
                 cv.drawString(ln, 0, yy, _lf, paint(C(1.0, 0.72, 0.42, 0.45 * a), blur=14))
             cv.drawString(ln, 0, yy, _lf, paint(C(1.0, 0.97, 0.92, a)))
-        if k == i and wl != ["♪"]:
+        if k == i and wl != ["· · ·"]:
             nxt = LINES[i + 1][0] if i + 1 < len(LINES) else st + 5
             q = np.clip((t - st) / max(0.5, nxt - st - 0.3), 0, 1)
             ly = len(wl) * FSIZE * 1.22 + 10
